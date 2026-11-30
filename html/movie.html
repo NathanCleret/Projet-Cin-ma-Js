@@ -1,17 +1,32 @@
 <!doctype html>
-<html lang="en">
+<html lang="fr">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <link rel="stylesheet" href="../css/css commum.css" />
+    <script src="../js/movie.js"></script>
     <title>Film</title>
   </head>
   <body>
-    <div>
-      <nav>
-        <a href="index.html">Accueil</a>
-        <a href="search.html">Recherche</a>
-      </nav>
-    </div>
+    <header>
+      <div>
+        <nav>
+          <a href="index.html">Accueil</a>
+          <a href="search.html">Recherche</a>
+        </nav>
+      </div>
+    </header>
+    <main class="Film">
+      <img id="filmaffiche" src="" alt="affiche du film" />
+      <div class="Film_infos">
+        <h1 id="filmtitre"></h1>
+        <p id="filmdate"></p>
+        <p id="filmnote"></p>
+        <p id="filmgenre"></p>
+        <h2>Résumé</h2>
+        <p id="filmresume"></p>
+        <a href="../html/index.html"><button>Retour</button></a>
+      </div>
+    </main>
   </body>
 </html>
