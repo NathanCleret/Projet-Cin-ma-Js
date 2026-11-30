@@ -2,4 +2,95 @@
   margin: 0;
   padding: 0;
   box-sizing: border-box;
+  font-family: Helvetica;
+}
+
+body {
+  background: url(fond.jpg);
+  background-size: cover;
+  background-attachment: fixed;
+  background-position: center;
+  padding: 10px;
+}
+
+.HautPage {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  color: white;
+  text-align: center;
+}
+
+.HautPage h1 {
+  font-size: 28px;
+}
+
+.HautPage h4 {
+  font-size: 14px;
+}
+
+.HautPage h2 {
+  margin-top: 40px;
+  font-size: 20px;
+}
+
+nav {
+  display: flex;
+  justify-content: center;
+}
+nav a {
+  text-decoration: none;
+  margin: 10px;
+  color: white;
+  font-size: 16px;
+}
+button {
+  display: block;
+  margin: 20px auto;
+  color: white;
+  border-radius: 5px;
+  border: none;
+  padding: 10px 20px;
+  background-color: red;
+}
+button:hover {
+  background-color: darkred;
+}
+
+#barre_recherche {
+  display: block;
+  margin: 15px auto;
+  padding: 12px 20px;
+  font-size: 16px;
+  border: none;
+  outline: none;
+  border-radius: 25px;
+}
+#barre_recherche:focus {
+  box-shadow: 0 0 10px red;
+}
+
+@media (min-width: 768px) {
+  body {
+    padding: 20px;
+  }
+  nav {
+    justify-content: flex-start;
+  }
+  nav a {
+    font-size: 20px;
+  }
+
+  .HautPage h1 {
+    font-size: 50px;
+  }
+  .HautPage h2 {
+    font-size: 45px;
+  }
+  .HautPage h4 {
+    font-size: 20px;
+  }
+  #barre_recherche {
+    width: 400px;
+  }
 }
