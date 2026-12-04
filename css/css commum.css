@@ -70,6 +70,37 @@ button:hover {
   box-shadow: 0 0 10px red;
 }
 
+.Film {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 20px;
+  max-width: 1100px;
+  gap: 40px;
+}
+.Film img {
+  width: 220px;
+  flex-shrink: 0;
+  align-self: center;
+}
+
+.Film_infos {
+  flex: 1;
+}
+.Film_infos h1 {
+  font-size: 40px;
+  margin-bottom: 10px;
+}
+
+.Film_infos p {
+  margin-bottom: 10px;
+}
+
+.Film_infos h2 {
+  font-size: 30px;
+  text-decoration: underline;
+}
+
 @media (min-width: 768px) {
   body {
     padding: 20px;
@@ -97,21 +128,59 @@ button:hover {
   .Film {
     display: flex;
     flex-direction: row;
-    align-items: flex-start;
-    padding: 20px;
-    max-width: 1100px;
-    gap: 40px;
-    margin: 50px auto;
+    align-items: center;
+    max-width: 1600px;
+    gap: 50px;
   }
   .Film img {
-    width: 280px;
+    width: 600px;
     flex-shrink: 0;
   }
 
   .Film_infos {
     flex: 1;
+    max-width: none;
   }
   .Film_infos h1 {
-    font-size: 40px;
+    font-size: 100px;
+    margin-bottom: 30px;
+  }
+
+  .Film_infos h2 {
+    font-size: 30px;
+  }
+
+  .Film_infos p {
+    margin-bottom: 30px;
+    font-size: 30px;
+  }
+  #filmresume {
+    width: 100%;
+    max-width: none;
+  }
+  #retour button {
+    font-size: 20px;
+    display: block;
+    margin: 20px auto;
+    color: white;
+    border-radius: 5px;
+    border: none;
+    padding: 10px 20px;
+    background-color: red;
+    text-decoration: none;
+  }
+  #retourbutton:hover {
+    background-color: darkred;
+  }
+  nav {
+    display: flex;
+    justify-content: left;
+    margin-bottom: 100px;
+  }
+  nav a {
+    text-decoration: none;
+    margin: 10px;
+    color: white;
+    font-size: 30px;
   }
 }
