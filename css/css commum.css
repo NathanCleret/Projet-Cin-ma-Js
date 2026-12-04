@@ -101,6 +101,19 @@ button:hover {
   text-decoration: underline;
 }
 
+.GrilleFilms {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 20px;
+  padding: 15px;
+}
+
+.CarteFilm {
+  width: 100%;
+  object-fit: cover;
+  height: 250px;
+}
+
 @media (min-width: 768px) {
   body {
     padding: 20px;
@@ -182,5 +195,15 @@ button:hover {
     margin: 10px;
     color: white;
     font-size: 30px;
+  }
+
+  .GrilleFilms {
+    grid-template-columns: repeat(4, 1fr);
+    gap: 30px;
+    padding: 45px;
+  }
+
+  .CarteFilm {
+    height: 350px;
   }
 }
