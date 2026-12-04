@@ -3,10 +3,29 @@ import { chercherfilmsursite } from "./api.js";
 let page = 1;
 
 async function chargerFilms() {
-  let resultat = await chercherfilmsursite("s=batman&page=" + page);
-  if (resultat.Search) {
-    afficherFilms(resultat.Search);
-    page++;
+  let films = [
+    "Avatar: The Way of Water",
+    "Inception",
+    "Interstellar",
+    "Oppenheimer",
+    "Tenet",
+    "Spiderman: No Way Home",
+    "The Dark Knight",
+    "The Matrix",
+    "The Godfather",
+    "Pulp Fiction",
+  ];
+  let grille = document.getElementById("grillefilms");
+  for (let film of films) {
+    let resultat = await chercherfilmsursite("t=" + film);
+    if (resultat.Response === "True") {
+      grille.innerHTML += `
+        <div class="cartefilm">
+          <img src="${resultat.Poster}" alt="Affiche du film ${resultat.Title}" />
+          <h3>${resultat.Title}</h3>
+        </div>
+      `;
+    }
   }
 }
 
