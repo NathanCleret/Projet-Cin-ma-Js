@@ -4,7 +4,7 @@ let url = window.location.search;
 let parametre = new URLSearchParams(url);
 let id = parametre.get("id");
 
-let donnees = await chercherfilmsursite("i=tt0816692");
+let donnees = await chercherfilmsursite("i=" + id);
 
 let affiche = document.getElementById("filmaffiche");
 let titre = document.getElementById("filmtitre");

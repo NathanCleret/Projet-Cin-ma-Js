@@ -1,6 +1,6 @@
 import { chercherfilmsursite } from "./api.js";
 
-let page = 1;
+let position = 0;
 
 async function chargerFilms() {
   let films = [
@@ -9,23 +9,45 @@ async function chargerFilms() {
     "Interstellar",
     "Oppenheimer",
     "Tenet",
-    "Spiderman: No Way Home",
+    "Spider-man: No Way Home",
     "The Dark Knight",
     "The Matrix",
     "The Godfather",
     "Pulp Fiction",
+    "The Shawshank Redemption",
+    "The Lord of the Rings: The Return of the King",
+    "The Avengers",
+    "The Justice League",
+    "The Lion King",
+    "Frozen II",
+    "Coco",
+    "Moana",
+    "The Incredibles",
+    "Finding Nemo",
+    "Toy Story",
   ];
   let grille = document.getElementById("grillefilms");
-  for (let film of films) {
-    let resultat = await chercherfilmsursite("t=" + film);
+  for (let i = position; i < position + 10 && i < films.length; i++) {
+    let film = films[i];
     if (resultat.Response === "True") {
-      grille.innerHTML += `
-        <div class="cartefilm">
-          <img src="${resultat.Poster}" alt="Affiche du film ${resultat.Title}" />
-          <h3>${resultat.Title}</h3>
-        </div>
-      `;
+      let carte = document.createElement("div");
+      carte.className = "cartefilm";
+      let image = document.createElement("img");
+      image.src = resultat.Poster;
+      let titre = document.createElement("h3");
+      titre.textContent = resultat.Title;
+      let resume = document.createElement("p");
+      resume.textContent = resultat.Plot;
+      let lien = document.createElement("a");
+      lien.href = "../html/movie.html?id=" + resultat.imdbID;
+      lien.textContent = "en savoir plus";
+      carte.appendChild(image);
+      carte.appendChild(titre);
+      carte.appendChild(resume);
+      carte.appendChild(lien);
+      grille.appendChild(carte);
     }
+    position += 10;
   }
 }
 
