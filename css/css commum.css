@@ -154,13 +154,13 @@ button:hover {
   }
 
   .HautPage h1 {
-    font-size: 50px;
+    font-size: 100px;
   }
   .HautPage h2 {
-    font-size: 45px;
+    font-size: 55px;
   }
   .HautPage h4 {
-    font-size: 20px;
+    font-size: 30px;
   }
   #barre_recherche {
     width: 400px;
@@ -199,18 +199,18 @@ button:hover {
     width: 100%;
     max-width: none;
   }
-  #retour button {
-    font-size: 20px;
+  button {
+    font-size: 30px;
     display: block;
     margin: 20px auto;
     color: white;
-    border-radius: 5px;
+    border-radius: 25px;
     border: none;
     padding: 10px 20px;
     background-color: red;
     text-decoration: none;
   }
-  #retourbutton:hover {
+  button:hover {
     background-color: darkred;
   }
   nav {
