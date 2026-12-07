@@ -29,6 +29,7 @@ async function chargerFilms() {
   let grille = document.getElementById("grillefilms");
   for (let i = position; i < position + 10 && i < films.length; i++) {
     let film = films[i];
+    let resultat = await chercherfilmsursite("t=" + film);
     if (resultat.Response === "True") {
       let carte = document.createElement("div");
       carte.className = "cartefilm";
@@ -47,8 +48,8 @@ async function chargerFilms() {
       carte.appendChild(lien);
       grille.appendChild(carte);
     }
-    position += 10;
   }
+  position += 10;
 }
 
 async function afficherFilms(films) {
