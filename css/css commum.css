@@ -254,4 +254,18 @@ button:hover {
     height: auto;
     object-fit: contain;
   }
+  #barre_recherche {
+    width: 500px;
+    height: 60px;
+    display: block;
+    margin: 15px auto;
+    padding: 12px 20px;
+    font-size: 16px;
+    border: none;
+    outline: none;
+    border-radius: 25px;
+  }
+  #barre_recherche:focus {
+    box-shadow: 0 0 10px red;
+  }
 }
