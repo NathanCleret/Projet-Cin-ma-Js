@@ -1,6 +1,7 @@
 import { chercherfilmsursite } from "./api.js";
 
 let position = 0;
+let pageApi = 1;
 
 async function chargerFilms() {
   let films = [
@@ -26,8 +27,11 @@ async function chargerFilms() {
     "Finding Nemo",
     "Toy Story",
   ];
+
   let grille = document.getElementById("grillefilms");
-  for (let i = position; i < position + 10 && i < films.length; i++) {
+  let debut = position;
+  position += 10;
+  for (let i = debut; i < debut + 10 && i < films.length; i++) {
     let film = films[i];
     let resultat = await chercherfilmsursite("t=" + film);
     if (resultat.Response === "True") {
@@ -49,7 +53,13 @@ async function chargerFilms() {
       grille.appendChild(carte);
     }
   }
-  position += 10;
+  if (debut >= films.length) {
+    let recherche = await chercherfilmsursite("s=movie&page=" + pageApi);
+    pageApi = pageApi + 1;
+    if (recherche.Search) {
+      afficherFilms(recherche.Search);
+    }
+  }
 }
 
 async function afficherFilms(films) {
@@ -66,7 +76,7 @@ async function afficherFilms(films) {
     description.textContent = details.Plot;
     let lien = document.createElement("a");
     lien.href = "../html/movie.html?id=" + film.imdbID;
-    lien.textContent = "Voir les détails";
+    lien.textContent = "en savoir plus";
     carte.appendChild(image);
     carte.appendChild(titre);
     carte.appendChild(description);
