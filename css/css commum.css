@@ -101,6 +101,47 @@ button:hover {
   text-decoration: underline;
 }
 
+#grillefilms {
+  display: grid;
+  grid-template-columns: repeat(1, 1fr);
+  gap: 15px;
+  padding: 10px;
+}
+
+.cartefilm {
+  width: 100%;
+  text-align: center;
+}
+
+.cartefilm img {
+  width: 100%;
+  aspect-ratio: 2/3;
+  height: 300px;
+  object-fit: cover;
+  border-radius: 10px;
+}
+
+.cartefilm h2 {
+  font-size: 16px;
+  margin-top: 5px;
+  color: white;
+}
+
+.cartefilm p {
+  font-size: 14px;
+  color: white;
+}
+
+.cartefilm a {
+  display: inline-block;
+  text-decoration: none;
+  color: white;
+  background-color: crimson;
+  padding: 5px 10px;
+  border-radius: 25px;
+  text-decoration: underline;
+}
+
 @media (min-width: 768px) {
   body {
     padding: 20px;
@@ -113,13 +154,13 @@ button:hover {
   }
 
   .HautPage h1 {
-    font-size: 50px;
+    font-size: 100px;
   }
   .HautPage h2 {
-    font-size: 45px;
+    font-size: 55px;
   }
   .HautPage h4 {
-    font-size: 20px;
+    font-size: 30px;
   }
   #barre_recherche {
     width: 400px;
@@ -158,18 +199,18 @@ button:hover {
     width: 100%;
     max-width: none;
   }
-  #retour button {
-    font-size: 20px;
+  button {
+    font-size: 30px;
     display: block;
     margin: 20px auto;
     color: white;
-    border-radius: 5px;
+    border-radius: 25px;
     border: none;
     padding: 10px 20px;
     background-color: red;
     text-decoration: none;
   }
-  #retourbutton:hover {
+  button:hover {
     background-color: darkred;
   }
   nav {
@@ -182,5 +223,35 @@ button:hover {
     margin: 10px;
     color: white;
     font-size: 30px;
+  }
+
+  #grillefilms {
+    grid-template-columns: repeat(4, 1fr);
+    gap: 30px;
+    padding: 45px;
+  }
+  .cartefilm h2 {
+    text-align: center;
+  }
+  .cartefilm p {
+    font-size: 20px;
+    color: white;
+    margin: 10px;
+  }
+  .cartefilm h2 {
+    font-size: 20px;
+    color: white;
+    margin: 10px;
+  }
+  .cartefilm a {
+    font-size: 20px;
+    padding: 10px 20px;
+  }
+
+  .cartefilm img {
+    width: 100%;
+    aspect-ratio: 2/3;
+    height: auto;
+    object-fit: contain;
   }
 }
